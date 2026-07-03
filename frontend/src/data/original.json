@@ -1,0 +1,437 @@
+{
+  "investors": [
+    {
+      "name": "RAFI SB",
+      "amount": 324500
+    },
+    {
+      "name": "IMBICHI",
+      "amount": 10000
+    },
+    {
+      "name": "SHAREEF KURUGA",
+      "amount": 5000
+    }
+  ],
+  "loans": [
+    {
+      "sl": 1,
+      "name": "IMBICHI",
+      "principal": 40000,
+      "balance": 40000,
+      "total_paid": 0,
+      "issue_date": "2021-01-01T00:00:00",
+      "due_date": "2022-01-01T00:00:00",
+      "phone": "+919995359786",
+      "payments": []
+    },
+    {
+      "sl": 2,
+      "name": "ALI AREEKAL",
+      "principal": 5500,
+      "balance": 0,
+      "total_paid": 5500,
+      "issue_date": "2021-12-31T00:00:00",
+      "due_date": "2023-08-31T00:00:00",
+      "phone": "+918089440502",
+      "payments": [
+        {
+          "year": 2024,
+          "month": 9,
+          "amount": 400
+        },
+        {
+          "year": 2024,
+          "month": 10,
+          "amount": 1000
+        },
+        {
+          "year": 2025,
+          "month": 4,
+          "amount": 1200
+        },
+        {
+          "year": 2026,
+          "month": 2,
+          "amount": 500
+        },
+        {
+          "year": 2026,
+          "month": 3,
+          "amount": 2400
+        }
+      ]
+    },
+    {
+      "sl": 3,
+      "name": "SHAMEER POTTIPARA",
+      "principal": 20000,
+      "balance": 20000,
+      "total_paid": 0,
+      "issue_date": "2021-01-01T00:00:00",
+      "due_date": null,
+      "phone": "+917560946434",
+      "payments": []
+    },
+    {
+      "sl": 4,
+      "name": "HAKEEM POTTIPARA",
+      "principal": 29000,
+      "balance": 29000,
+      "total_paid": 0,
+      "issue_date": "2022-08-21T00:00:00",
+      "due_date": "2023-07-12T00:00:00",
+      "phone": "+919207252560",
+      "payments": []
+    },
+    {
+      "sl": 5,
+      "name": "HAMSAKUTTY",
+      "principal": 2800,
+      "balance": 2800,
+      "total_paid": 0,
+      "issue_date": null,
+      "due_date": null,
+      "phone": "+918921291146",
+      "payments": []
+    },
+    {
+      "sl": 6,
+      "name": "SHAMEER PANNIKARPADI",
+      "principal": 10000,
+      "balance": 0,
+      "total_paid": 10000,
+      "issue_date": "2022-01-01T00:00:00",
+      "due_date": null,
+      "phone": "+966560357173",
+      "payments": [
+        {
+          "year": 2024,
+          "month": 7,
+          "amount": 2500
+        },
+        {
+          "year": 2025,
+          "month": 5,
+          "amount": 7500
+        }
+      ]
+    },
+    {
+      "sl": 7,
+      "name": "NOUSHAD MOOCHIKKAL",
+      "principal": 20000,
+      "balance": 20000,
+      "total_paid": 0,
+      "issue_date": "2023-08-06T00:00:00",
+      "due_date": null,
+      "phone": "+919895966222",
+      "payments": []
+    },
+    {
+      "sl": 8,
+      "name": "ABDURAHEEM PRPR",
+      "principal": 25000,
+      "balance": 10000,
+      "total_paid": 15000,
+      "issue_date": "2024-06-01T00:00:00",
+      "due_date": null,
+      "phone": "+918281440480",
+      "payments": [
+        {
+          "year": 2024,
+          "month": 3,
+          "amount": 10000
+        },
+        {
+          "year": 2026,
+          "month": 2,
+          "amount": 5000
+        }
+      ]
+    },
+    {
+      "sl": 9,
+      "name": "NIYAS AREEKAL",
+      "principal": 25000,
+      "balance": 25000,
+      "total_paid": 0,
+      "issue_date": "2024-08-01T00:00:00",
+      "due_date": null,
+      "phone": "+919846901413",
+      "payments": []
+    },
+    {
+      "sl": 10,
+      "name": "FAISAL KOZHICHENA",
+      "principal": 10000,
+      "balance": 10000,
+      "total_paid": 0,
+      "issue_date": "2024-05-01T00:00:00",
+      "due_date": null,
+      "phone": "+919995754626",
+      "payments": []
+    },
+    {
+      "sl": 11,
+      "name": "SIDEEQ KONALLUR",
+      "principal": 17000,
+      "balance": 1000,
+      "total_paid": 16000,
+      "issue_date": "2024-06-01T00:00:00",
+      "due_date": null,
+      "phone": "+918086960969",
+      "payments": [
+        {
+          "year": 2024,
+          "month": 2,
+          "amount": 10000
+        },
+        {
+          "year": 2025,
+          "month": 3,
+          "amount": 5000
+        },
+        {
+          "year": 2026,
+          "month": 5,
+          "amount": 1000
+        }
+      ]
+    },
+    {
+      "sl": 12,
+      "name": "ABDULLA KOLKATTA",
+      "principal": 25000,
+      "balance": 25000,
+      "total_paid": 0,
+      "issue_date": "2024-09-06T00:00:00",
+      "due_date": null,
+      "phone": "+917736922192",
+      "payments": []
+    },
+    {
+      "sl": 13,
+      "name": "MUHAMMADALI MASH",
+      "principal": 30000,
+      "balance": 30000,
+      "total_paid": 0,
+      "issue_date": "2024-01-01T00:00:00",
+      "due_date": null,
+      "phone": "+919048554477",
+      "payments": []
+    },
+    {
+      "sl": 14,
+      "name": "NAUFAL TIRUR",
+      "principal": 20000,
+      "balance": 20000,
+      "total_paid": 0,
+      "issue_date": "2024-11-28T00:00:00",
+      "due_date": null,
+      "phone": "+918547210336",
+      "payments": []
+    },
+    {
+      "sl": 15,
+      "name": "ANAS THENNALA",
+      "principal": 10000,
+      "balance": 0,
+      "total_paid": 10000,
+      "issue_date": "2025-06-06T00:00:00",
+      "due_date": null,
+      "phone": "+919562685292",
+      "payments": [
+        {
+          "year": 2025,
+          "month": 7,
+          "amount": 5000
+        },
+        {
+          "year": 2025,
+          "month": 8,
+          "amount": 5000
+        }
+      ]
+    },
+    {
+      "sl": 16,
+      "name": "SHARAFUDHEEN",
+      "principal": 30000,
+      "balance": 0,
+      "total_paid": 30000,
+      "issue_date": "2025-05-03T00:00:00",
+      "due_date": null,
+      "phone": "+918137077177",
+      "payments": [
+        {
+          "year": 2025,
+          "month": 6,
+          "amount": 4000
+        },
+        {
+          "year": 2025,
+          "month": 7,
+          "amount": 4000
+        },
+        {
+          "year": 2025,
+          "month": 8,
+          "amount": 4000
+        },
+        {
+          "year": 2025,
+          "month": 9,
+          "amount": 4000
+        },
+        {
+          "year": 2025,
+          "month": 10,
+          "amount": 4000
+        },
+        {
+          "year": 2025,
+          "month": 11,
+          "amount": 4000
+        },
+        {
+          "year": 2025,
+          "month": 12,
+          "amount": 6000
+        }
+      ]
+    },
+    {
+      "sl": 17,
+      "name": "FIROS BABU KM",
+      "principal": 50000,
+      "balance": 40000,
+      "total_paid": 10000,
+      "issue_date": "2025-06-17T00:00:00",
+      "due_date": null,
+      "phone": "+919605250165",
+      "payments": [
+        {
+          "year": 2026,
+          "month": 3,
+          "amount": 10000
+        }
+      ]
+    },
+    {
+      "sl": 18,
+      "name": "SHAJI CAFTERIA",
+      "principal": 20000,
+      "balance": 0,
+      "total_paid": 20000,
+      "issue_date": "2025-08-06T00:00:00",
+      "due_date": null,
+      "phone": "+919387372714",
+      "payments": [
+        {
+          "year": 2025,
+          "month": 12,
+          "amount": 20000
+        }
+      ]
+    },
+    {
+      "sl": 19,
+      "name": "SHARAFUDHEEN",
+      "principal": 16000,
+      "balance": 0,
+      "total_paid": 16000,
+      "issue_date": null,
+      "due_date": null,
+      "phone": "+918137077177",
+      "payments": [
+        {
+          "year": 2026,
+          "month": 2,
+          "amount": 3000
+        },
+        {
+          "year": 2026,
+          "month": 3,
+          "amount": 3000
+        },
+        {
+          "year": 2026,
+          "month": 4,
+          "amount": 3000
+        },
+        {
+          "year": 2026,
+          "month": 5,
+          "amount": 3000
+        },
+        {
+          "year": 2026,
+          "month": 6,
+          "amount": 4000
+        }
+      ]
+    },
+    {
+      "sl": 20,
+      "name": "SHAHEEM",
+      "principal": 32700,
+      "balance": 0,
+      "total_paid": 32700,
+      "issue_date": "2025-08-05T00:00:00",
+      "due_date": "2026-01-31T00:00:00",
+      "phone": "+918921291146",
+      "payments": [
+        {
+          "year": 2026,
+          "month": 3,
+          "amount": 32700
+        }
+      ]
+    },
+    {
+      "sl": 21,
+      "name": "HABEEB CHUDALAPPARA",
+      "principal": 15000,
+      "balance": 15000,
+      "total_paid": 0,
+      "issue_date": null,
+      "due_date": null,
+      "phone": "+919605655501",
+      "payments": []
+    },
+    {
+      "sl": 22,
+      "name": "ANAS THENNALA",
+      "principal": 25000,
+      "balance": 25000,
+      "total_paid": 0,
+      "issue_date": null,
+      "due_date": null,
+      "phone": "+919562685292",
+      "payments": []
+    },
+    {
+      "sl": 23,
+      "name": "SHAJI CAFTERIA",
+      "principal": 15000,
+      "balance": 15000,
+      "total_paid": 0,
+      "issue_date": null,
+      "due_date": null,
+      "phone": "+919387372714",
+      "payments": []
+    },
+    {
+      "sl": 24,
+      "name": "IQBAL PALAPPURA",
+      "principal": 3000,
+      "balance": 3000,
+      "total_paid": 0,
+      "issue_date": "2026-05-26T00:00:00",
+      "due_date": null,
+      "phone": "+919562088625",
+      "payments": []
+    }
+  ]
+}

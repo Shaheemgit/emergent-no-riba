@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme, spacing, radius } from '@/src/theme';
 import { Screen, Input, Button, Card } from '@/src/components/ui';
 import { getAllSettings, setSetting } from '@/src/db';
+import { importOriginalData } from '@/src/db/import';
 import { requestPermissions, rescheduleDueReminders, cancelAllReminders, getScheduledCount } from '@/src/utils/notifications';
 
 export default function Settings() {
@@ -18,6 +19,9 @@ export default function Settings() {
   const [scheduled, setScheduled] = useState(0);
   const [refreshingRem, setRefreshingRem] = useState(false);
   const [permDenied, setPermDenied] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [importResult, setImportResult] = useState<string | null>(null);
+  const [confirmImport, setConfirmImport] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -74,6 +78,20 @@ export default function Settings() {
     setRefreshingRem(false);
   };
 
+  const runImport = async () => {
+    setConfirmImport(false);
+    setImporting(true);
+    setImportResult(null);
+    try {
+      const r = await importOriginalData();
+      setImportResult(`Imported ${r.customers} customers, ${r.investors} investors, ${r.loans} loans, ${r.payments} payments`);
+    } catch (e: any) {
+      setImportResult('Import failed: ' + (e?.message || 'unknown'));
+    } finally {
+      setImporting(false);
+    }
+  };
+
   const isWeb = Platform.OS === 'web';
 
   return (
@@ -86,6 +104,29 @@ export default function Settings() {
           <Input label="WhatsApp" value={whatsapp} onChangeText={setWhatsapp} keyboardType="phone-pad" testID="input-org-whatsapp" />
           <Input label="Address" value={address} onChangeText={setAddress} multiline testID="input-org-address" />
           <Input label="Receipt Footer" value={footer} onChangeText={setFooter} multiline testID="input-receipt-footer" />
+        </Card>
+
+        <Text style={{ color: c.onSurfaceTertiary, fontSize: 12, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>Data Import</Text>
+        <Card style={{ marginBottom: spacing.md }}>
+          <View style={{ marginBottom: 12 }}>
+            <Text style={{ color: c.onSurface, fontSize: 15, fontWeight: '500' }}>Original Ledger (Excel Snapshot)</Text>
+            <Text style={{ color: c.onSurfaceTertiary, fontSize: 12, marginTop: 4, lineHeight: 18 }}>
+              Replaces current data with 23 borrowers, 24 loans, 3 investors and 29 payments imported from
+              your <Text style={{ fontWeight: '500' }}>പലിശരഹിത വായ്പ</Text> spreadsheet
+              (Fund ₹3,39,500 • Outstanding ₹3,30,800).
+            </Text>
+          </View>
+          <Button
+            label={importing ? 'Importing…' : 'Import Original Ledger'}
+            icon="cloud-download-outline"
+            variant="secondary"
+            onPress={() => setConfirmImport(true)}
+            disabled={importing}
+            testID="import-original-btn"
+          />
+          {importResult && (
+            <Text testID="import-result" style={{ color: importResult.startsWith('Imported') ? c.success : c.error, fontSize: 12, marginTop: 10, textAlign: 'center' }}>{importResult}</Text>
+          )}
         </Card>
 
         <Text style={{ color: c.onSurfaceTertiary, fontSize: 12, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>Notifications</Text>
@@ -162,6 +203,23 @@ export default function Settings() {
 
         <Button label={saved ? 'Saved ✓' : 'Save Settings'} onPress={save} testID="save-settings-btn" />
       </ScrollView>
+
+      {/* Confirm import modal */}
+      {confirmImport && (
+        <Pressable style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center', padding: spacing.md }} onPress={() => setConfirmImport(false)}>
+          <Pressable onPress={() => {}} style={{ backgroundColor: c.surface, borderRadius: radius.lg, padding: spacing.lg, width: '100%', maxWidth: 400 }}>
+            <Text style={{ color: c.onSurface, fontSize: 18, fontWeight: '600', marginBottom: 8 }}>Replace all data?</Text>
+            <Text style={{ color: c.onSurfaceSecondary, fontSize: 13, lineHeight: 20, marginBottom: spacing.md }}>
+              This will delete all existing customers, loans, investors and payments and load the original ledger from your Excel file.
+              WhatsApp templates and settings are kept. This cannot be undone.
+            </Text>
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <Button label="Cancel" variant="ghost" onPress={() => setConfirmImport(false)} style={{ flex: 1 }} testID="cancel-import-btn" />
+              <Button label="Replace & Import" variant="danger" onPress={runImport} style={{ flex: 1 }} testID="confirm-import-btn" />
+            </View>
+          </Pressable>
+        </Pressable>
+      )}
     </Screen>
   );
 }

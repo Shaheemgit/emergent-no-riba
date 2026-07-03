@@ -40,6 +40,16 @@ let restored = false;
 
 export const getDb = async () => { if (!restored) { restore(); restored = true; } return {} as any; };
 
+export const resetStore = () => {
+  store.customers = [];
+  store.loans = [];
+  store.payments = [];
+  store.investors = [];
+  store.investorTx = [];
+  // keep templates & settings
+  persist();
+};
+
 export const listCustomers = async (search = ''): Promise<Customer[]> => {
   const q = search.toLowerCase();
   const list = search ? store.customers.filter(c => c.name.toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q) || c.customerCode.toLowerCase().includes(q)) : [...store.customers];
