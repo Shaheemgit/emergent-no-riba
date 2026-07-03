@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, Pressable, StyleSheet, Image } from 'react-native';
 import { useLocalSearchParams, useRouter, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme, spacing, radius } from '@/src/theme';
@@ -53,8 +53,12 @@ export default function CustomerDetail() {
     }>
       <ScrollView contentContainerStyle={{ padding: spacing.md, paddingBottom: 100 }}>
         <View style={{ alignItems: 'center', paddingVertical: spacing.md }}>
-          <View style={{ width: 80, height: 80, borderRadius: 40, backgroundColor: c.brandSecondary, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.sm }}>
-            <Text style={{ color: c.onBrandSecondary, fontSize: 28, fontWeight: '600' }}>{customer.name.charAt(0).toUpperCase()}</Text>
+          <View style={{ width: 80, height: 80, borderRadius: 40, backgroundColor: c.brandSecondary, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.sm, overflow: 'hidden' }}>
+            {customer.photo ? (
+              <Image source={{ uri: customer.photo }} style={{ width: '100%', height: '100%' }} />
+            ) : (
+              <Text style={{ color: c.onBrandSecondary, fontSize: 28, fontWeight: '600' }}>{customer.name.charAt(0).toUpperCase()}</Text>
+            )}
           </View>
           <Text style={{ color: c.onSurface, fontSize: 20, fontWeight: '600' }}>{customer.name}</Text>
           <Text style={{ color: c.onSurfaceTertiary, fontSize: 13, marginTop: 2 }}>{customer.customerCode}</Text>

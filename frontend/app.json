@@ -1,22 +1,35 @@
 {
   "expo": {
-    "name": "frontend",
+    "name": "Amanah Finance",
     "slug": "frontend",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "frontend",
+    "scheme": "amanah",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Capture customer photos for profile.",
+        "NSPhotoLibraryUsageDescription": "Attach customer photos from your gallery.",
+        "NSPhotoLibraryAddUsageDescription": "Save receipts to your gallery."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#000000"
+        "backgroundColor": "#047857"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "CAMERA",
+        "READ_MEDIA_IMAGES",
+        "READ_EXTERNAL_STORAGE",
+        "SCHEDULE_EXACT_ALARM",
+        "POST_NOTIFICATIONS",
+        "VIBRATE"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -31,10 +44,22 @@
           "image": "./assets/images/splash-image.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#000000"
+          "backgroundColor": "#047857"
         }
       ],
-      "expo-sqlite"
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Attach customer photos to their profile.",
+          "cameraPermission": "Capture customer photos for their profile."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#047857"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, FlatList, Pressable, TextInput, StyleSheet } from 'react-native';
+import { View, Text, FlatList, Pressable, TextInput, StyleSheet, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -66,8 +66,12 @@ export default function CustomersScreen() {
                 opacity: pressed ? 0.7 : 1,
               })}
             >
-              <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.brandSecondary, alignItems: 'center', justifyContent: 'center', marginRight: spacing.md }}>
-                <Text style={{ color: c.onBrandSecondary, fontSize: 16, fontWeight: '600' }}>{item.name.charAt(0).toUpperCase()}</Text>
+              <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.brandSecondary, alignItems: 'center', justifyContent: 'center', marginRight: spacing.md, overflow: 'hidden' }}>
+                {item.photo ? (
+                  <Image source={{ uri: item.photo }} style={{ width: '100%', height: '100%' }} />
+                ) : (
+                  <Text style={{ color: c.onBrandSecondary, fontSize: 16, fontWeight: '600' }}>{item.name.charAt(0).toUpperCase()}</Text>
+                )}
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={{ color: c.onSurface, fontSize: 15, fontWeight: '500' }}>{item.name}</Text>
