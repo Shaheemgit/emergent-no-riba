@@ -1,10 +1,20 @@
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/src/theme';
-import { Platform, StyleSheet } from 'react-native';
 
 export default function TabsLayout() {
   const { c } = useTheme();
+  const insets = useSafeAreaInsets();
+
+  // Ensure a comfortable bottom safe-area on ALL platforms:
+  // - iOS home-indicator area (~34pt)
+  // - Android gesture navigation bar (varies; insets.bottom on edge-to-edge)
+  // - Devices without any inset get an 8pt minimum
+  const bottomInset = Math.max(insets.bottom, 8);
+  const barContentHeight = 56;
+
   return (
     <Tabs
       screenOptions={{
@@ -15,9 +25,9 @@ export default function TabsLayout() {
           backgroundColor: c.surface,
           borderTopColor: c.border,
           borderTopWidth: StyleSheet.hairlineWidth,
-          height: Platform.OS === 'ios' ? 84 : 64,
-          paddingBottom: Platform.OS === 'ios' ? 24 : 8,
-          paddingTop: 8,
+          height: barContentHeight + bottomInset,
+          paddingBottom: bottomInset,
+          paddingTop: 6,
         },
         tabBarLabelStyle: { fontSize: 11, fontWeight: '500' },
       }}
