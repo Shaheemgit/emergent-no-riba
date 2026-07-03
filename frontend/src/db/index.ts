@@ -360,6 +360,25 @@ export const globalSearch = async (query: string) => {
 // Seed default data
 export const seedIfEmpty = async () => {
   const db = await getDb();
+
+  // --- Migration: wipe stale fake seed data from earlier versions ---
+  const seedVersion = await getSetting('seedVersion');
+  if (seedVersion !== '2') {
+    const fake = await db.getFirstAsync<{ v: number }>(
+      `SELECT COUNT(*) as v FROM customers WHERE name IN ('Abdul Rahman','Fatima Beevi','Yusuf Ali')`
+    );
+    if ((fake?.v || 0) > 0) {
+      await db.execAsync(`
+        DELETE FROM payments;
+        DELETE FROM loans;
+        DELETE FROM investor_transactions;
+        DELETE FROM investors;
+        DELETE FROM customers;
+      `);
+    }
+    await setSetting('seedVersion', '2');
+  }
+
   const custCount = (await db.getFirstAsync<{ v: number }>('SELECT COUNT(*) as v FROM customers'))?.v || 0;
   const tplCount = (await db.getFirstAsync<{ v: number }>('SELECT COUNT(*) as v FROM templates'))?.v || 0;
 

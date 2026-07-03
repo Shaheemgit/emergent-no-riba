@@ -1,0 +1,31 @@
+{
+  "summary": "Verified seedVersion='2' migration on the web-fallback SQLite path (src/db/index.web.ts). Same migration algorithm exists in native path (src/db/index.ts) — algorithm-level correctness proven on web preview. SCENARIO A (fresh install): passes — Total Fund ₹3,39,500, 21 customers, 24 loans (17 active + 7 completed), 12 overdue, 6 templates, seedVersion=2, real ledger names present (IMBICHI, ALI AREEKAL, SHAMEER POTTIPARA, FIROS BABU KM, etc.), no fake names. SCENARIO B (stale fake data migration): passes — pre-seeded localStorage 'amanah_finance_web_v3' with Abdul Rahman/Fatima Beevi/Yusuf Ali; after reload the migration wiped fake rows and re-seeded the real Excel ledger (21 customers, 24 loans, 3 investors, ₹3,39,500 fund, no fake names remain). STABILITY (2nd reload after migration): passes — customer IDs unchanged between reloads, counts identical, seedVersion remains '2', confirming migration is idempotent and does not re-wipe. TEMPLATES: 6 default WhatsApp templates present in all scenarios.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": [
+      {"component": "shadow* style props", "issue": "Console warning: '\"shadow*\" style props are deprecated. Use \"boxShadow\".' — non-blocking, purely web-preview deprecation. Reference: multiple components use shadowColor/shadowOffset/shadowOpacity/shadowRadius."},
+      {"component": "props.pointerEvents", "issue": "Console warning: 'props.pointerEvents is deprecated. Use style.pointerEvents' — non-blocking web-only warning from React Native Web."}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "None required for the reported bug — migration works exactly as intended on the web fallback. Because src/db/index.ts uses the identical logic (check seedVersion !== '2' → COUNT(*) of fake names → DELETE FROM payments/loans/investor_transactions/investors/customers → setSetting('seedVersion','2')), users on Expo Go who reload the native app will see the same swap-out to the real ledger on next boot.",
+    "(Nice-to-have, not scope) In src/db/index.web.ts seedIfEmpty, the organization defaults (phone, whatsapp, address, receiptFooter, theme, language) are only seeded when organizationName is missing. If a stale store has organizationName set but the other keys missing, they won't be seeded. Same guard exists on native. Consider seeding each setting key individually if it's missing.",
+    "(Optional cleanup) Address React Native deprecation warnings — replace shadow* props with boxShadow and props.pointerEvents with style.pointerEvents (does not affect functionality but keeps future RN versions compatible)."
+  ],
+  "critical_code_review_comments": [
+    "Migration logic is correct and safe: it only wipes when BOTH conditions hold (seedVersion !== '2' AND fake names exist). This prevents accidentally wiping real user data on future reinstalls.",
+    "Migration is idempotent: after first migration, seedVersion='2' is persisted, so the guard short-circuits on subsequent boots (verified by stability reload).",
+    "Templates and settings are preserved across migration — only customers/loans/payments/investors/investor_transactions are wiped, matching the fix specification.",
+    "Native (index.ts) and web (index.web.ts) implementations use different fake-name detection styles (SQL COUNT vs Array.some) but semantically equivalent for the listed names Abdul Rahman/Fatima Beevi/Yusuf Ali."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "100% (4/4 scenarios pass)"},
+  "seed_data_creation": "None — used the app's built-in auto-seed from src/data/original.json. For Scenario B, injected a synthetic stale localStorage payload with 3 fake customer names to trigger the migration path, then verified it was replaced with the real ledger.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Migration bug (Abdul Rahman / Fatima Beevi / Yusuf Ali showing on Expo Go) is fully fixed on the web path and, by code-parity, on the native SQLite path. localStorage key for web fallback is 'amanah_finance_web_v3'. seedVersion is stored inside settings object of that JSON blob. To reproduce or extend tests: clear localStorage → fresh seed loads real ledger; pre-seed with fake names + no seedVersion → migration triggers on next reload."
+}

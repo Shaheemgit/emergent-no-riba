@@ -189,6 +189,18 @@ export const globalSearch = async (query: string) => {
 
 export const seedIfEmpty = async () => {
   await getDb();
+
+  // Migration: wipe old fake seed if seedVersion is not v2
+  if (store.settings.seedVersion !== '2') {
+    const hasFake = store.customers.some(c => ['Abdul Rahman', 'Fatima Beevi', 'Yusuf Ali'].includes(c.name));
+    if (hasFake) {
+      store.customers = []; store.loans = []; store.payments = [];
+      store.investors = []; store.investorTx = [];
+    }
+    store.settings.seedVersion = '2';
+    persist();
+  }
+
   if (store.templates.length === 0) {
     const defaults: Omit<Template, 'id'>[] = [
       { title: 'Loan Approved', category: 'Loan Approved', isDefault: 1, body: `Assalamu Alaikum {customer_name}\n\nYour interest-free loan application has been approved.\n\nLoan Number: {loan_number}\nAmount: ₹{loan_amount}\n\nMay Allah place barakah in this assistance.\n\nRegards,\n{organization}` },
