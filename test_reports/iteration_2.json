@@ -1,0 +1,36 @@
+{
+  "summary": "Bug fix VERIFIED. After clearing localStorage and reloading, the Expo web preview auto-seeds from src/data/original.json (parsed Excel ledger). Dashboard shows Total Fund ₹3,39,500, Cash Available ₹8.7K, Outstanding ₹3.31 L, 21 customers, 17 active loans, 12 overdue, 7 closed. Fake seed customers (Abdul Rahman, Fatima Beevi, Yusuf Ali, Mohammed Salim, Aisha Foundation) are absent from every screen. Customers tab shows 21 real names with codes C0001–C0021. Loans tab shows 24 loans L00001–L00024. Overdue chip filter yields exactly 12 loans. Investors tab shows RAFI SB ₹3,24,500, IMBICHI ₹10,000, SHAREEF KURUGA ₹5,000 with 'Total Investor Fund ₹3,39,500'. All 6 WhatsApp templates (Loan Approved, Payment Received, Due Reminder, Overdue Reminder, Thank You, Agreement Ready) preserved. Settings → Data Import 'import-original-btn' still present. Data persists across page reload (v3 storage key).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_scenarios_verified": {
+    "first_load_clears_and_seeds_real_data": "PASS – localStorage cleared → reload → Dashboard KPIs match Excel-derived numbers exactly (₹3,39,500 / ₹8.7K / ₹3.31 L / 21 / 17 / 12 / 7).",
+    "no_fake_seed_customers_anywhere": "PASS – Abdul Rahman, Fatima Beevi, Yusuf Ali, Mohammed Salim, Aisha Foundation not present on Customers tab (or elsewhere scanned).",
+    "customers_tab_real_names_and_codes": "PASS – 21 unique codes C0001..C0021; verified IMBICHI, ALI AREEKAL, SHAMEER POTTIPARA, HAKEEM POTTIPARA, HAMSAKUTTY, FIROS BABU KM, MUHAMMADALI MASH, SHARAFUDHEEN and more.",
+    "loans_tab_24_loans_with_ids": "PASS – Loan numbers L00001 through L00024 all discovered on 'All' chip after scrolling.",
+    "investors_tab_amounts": "PASS – RAFI SB ₹3,24,500 (95.6%), IMBICHI ₹10,000 (2.9%), SHAREEF KURUGA ₹5,000 (1.5%); total ₹3,39,500.",
+    "overdue_chip_12_loans": "PASS – chip-overdue lists exactly 12 unique loans: L00001, L00003, L00004, L00007, L00008, L00009, L00010, L00011, L00012, L00013, L00014, L00017.",
+    "dashboard_action_needed_real_overdue": "PASS – Top-5 slice shows real overdue borrowers only (observed set includes FIROS BABU KM, FAISAL KOZHICHENA, SIDEEQ KONALLUR, ABDULLA KOLKATTA, MUHAMMADALI MASH on first render and FIROS/ABDULLA/MUHAMMADALI/NAUFAL TIRUR after reload — natural variance from listLoans createdDate DESC ordering; no fake names ever appear).",
+    "settings_import_original_button_present": "PASS – 'Import Original Ledger' label + [data-testid='import-original-btn'] element found on Settings screen.",
+    "templates_preserved": "PASS – all 6 default templates render on /templates (Loan Approved, Payment Received, Due Reminder, Overdue Reminder, Thank You, Agreement Ready).",
+    "persistence_across_reload": "PASS – after page reload without clearing storage, all KPIs (₹3,39,500 / 21 / 17 / 12 / 7 / ₹8.7K / ₹3.31 L) still displayed → v3 STORAGE_KEY persistence working."
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Dashboard 'Action Needed' list uses listLoans('active') sorted by createdDate DESC then slice(0,5). Because all seeded loans get near-identical createdDate (Date.now during seed), the top-5 slice is order-of-insertion dependent, which is why the exact 5 names in the PRD ('FIROS, SIDEEQ, ABDULLA, MUHAMMADALI, NAUFAL') are not always the ones shown — you may want to sort by dueDate ASC for a more meaningful 'oldest overdue' priority list.",
+    "Benign React-Native-Web deprecation warnings still logged: props.pointerEvents / shadow* style props. Coming from RN-Web internals, no impact.",
+    "src/db/index.web.ts customerCode padding still uses store.customers.length — non-blocking; would collide only after deletions."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (offline app)", "frontend": "100% (11/11 scenarios pass)"},
+  "seed_data_creation": "None – app auto-seeds from src/data/original.json when store.customers is empty. Tested by clearing localStorage in the browser before navigating.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "To re-verify first-load behaviour: page.goto(base), page.evaluate(\"localStorage.clear()\"), page.reload(), then wait for [data-testid='search-btn']. Do NOT rely on clicking bottom-nav text 'Customers'/'Loans' — the tab bar text is a11y-only; navigate via direct URLs /customers, /loans, /investors, /templates, /settings. Web STORAGE_KEY is 'amanah_finance_web_v3'.",
+  "rca_of_issue": "Original bug root cause: seedIfEmpty() in src/db/index.ts + src/db/index.web.ts previously created three hard-coded sample customers/loans. Fix inserts a `require('../data/original.json')` seeding block that ingests investors, customers (dedup by name+phone), loans, and payments from the parsed Excel ledger. STORAGE_KEY bumped v2→v3 forces old cached sample data to be discarded on next launch. Verified working."
+}

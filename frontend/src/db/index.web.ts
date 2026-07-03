@@ -27,7 +27,7 @@ const store = {
   templates: [] as Template[], settings: {} as Record<string, string>,
 };
 
-const STORAGE_KEY = 'amanah_finance_web_v2';
+const STORAGE_KEY = 'amanah_finance_web_v3';
 const persist = () => { try { if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch {} };
 const restore = () => {
   try {
@@ -210,21 +210,31 @@ export const seedIfEmpty = async () => {
     await setSetting('language', 'en');
   }
   if (store.customers.length === 0) {
-    const c1 = await upsertCustomer({ name: 'Abdul Rahman', phone: '+919876543210', address: 'Kozhikode, Kerala', occupation: 'Shopkeeper', notes: 'Long-time community member' });
-    const c2 = await upsertCustomer({ name: 'Fatima Beevi', phone: '+919876543211', address: 'Malappuram, Kerala', occupation: 'Teacher' });
-    const c3 = await upsertCustomer({ name: 'Yusuf Ali', phone: '+919876543212', address: 'Kannur, Kerala', occupation: 'Farmer' });
-    const inv1 = await upsertInvestor({ name: 'Mohammed Salim', phone: '+919876500001' });
-    const inv2 = await upsertInvestor({ name: 'Aisha Foundation', phone: '+919876500002' });
-    await createInvestorTx({ investorId: inv1.id, amount: 500000, transactionType: 'investment', remarks: 'Initial contribution' });
-    await createInvestorTx({ investorId: inv2.id, amount: 300000, transactionType: 'investment', remarks: 'Founding capital' });
-    const now = new Date();
-    const in30 = new Date(now.getTime() + 30 * 24 * 3600 * 1000).toISOString();
-    const in60 = new Date(now.getTime() + 60 * 24 * 3600 * 1000).toISOString();
-    const past = new Date(now.getTime() - 10 * 24 * 3600 * 1000).toISOString();
-    const l1 = await createLoan({ customerId: c1.id, principalAmount: 50000, issueDate: now.toISOString(), dueDate: in30, purpose: 'Business inventory', guarantor: 'Ismail Kutty', guarantorPhone: '+919876543299' });
-    const l2 = await createLoan({ customerId: c2.id, principalAmount: 25000, issueDate: now.toISOString(), dueDate: in60, purpose: 'Medical treatment' });
-    await createLoan({ customerId: c3.id, principalAmount: 30000, issueDate: past, dueDate: past, purpose: 'Farm equipment' });
-    await createPayment({ loanId: l1.id, amount: 10000, paymentMethod: 'Cash', remarks: 'First installment' });
-    await createPayment({ loanId: l2.id, amount: 5000, paymentMethod: 'UPI' });
+    const originalData = require('../data/original.json') as { investors: { name: string; amount: number }[]; loans: { name: string; phone?: string | null; principal: number; balance: number; total_paid: number; issue_date?: string | null; due_date?: string | null; payments: { year: number; month: number; amount: number }[]; }[]; };
+
+    for (const inv of originalData.investors) {
+      const record = await upsertInvestor({ name: inv.name });
+      await createInvestorTx({ investorId: record.id, amount: inv.amount, transactionType: 'investment', remarks: 'Original ledger' });
+    }
+
+    const customerCache = new Map<string, Customer>();
+    const keyOf = (name: string, phone?: string | null) => `${name.trim().toUpperCase()}|${(phone || '').trim()}`;
+    for (const l of originalData.loans) {
+      const key = keyOf(l.name, l.phone);
+      let cust = customerCache.get(key);
+      if (!cust) {
+        cust = await upsertCustomer({ name: l.name.trim(), phone: l.phone || undefined, whatsappNumber: l.phone || undefined });
+        customerCache.set(key, cust);
+      }
+      const issue = l.issue_date ? new Date(l.issue_date).toISOString() : new Date().toISOString();
+      let due: string;
+      if (l.due_date) { due = new Date(l.due_date).toISOString(); }
+      else { const d = new Date(issue); d.setFullYear(d.getFullYear() + 1); due = d.toISOString(); }
+      const loan = await createLoan({ customerId: cust.id, principalAmount: l.principal, issueDate: issue, dueDate: due, purpose: 'Interest-free loan (original ledger)', agreementLanguage: 'ml' });
+      for (const p of l.payments) {
+        const payDate = new Date(p.year, p.month - 1, 5).toISOString();
+        await createPayment({ loanId: loan.id, amount: p.amount, paymentMethod: 'Cash', paymentDate: payDate, remarks: 'Original ledger entry' });
+      }
+    }
   }
 };
