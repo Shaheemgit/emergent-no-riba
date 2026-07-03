@@ -1,0 +1,226 @@
+{
+  "app_name": "Amanah Finance",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "A trustworthy, premium Islamic finance command center that feels as seamless and polished as a top-tier global neobank.",
+  "color": {
+    "light": {
+      "surface": "#FFFFFF",
+      "onSurface": "#111827",
+      "surfaceSecondary": "#F3F4F6",
+      "onSurfaceSecondary": "#374151",
+      "surfaceTertiary": "#E5E7EB",
+      "onSurfaceTertiary": "#4B5563",
+      "surfaceInverse": "#111827",
+      "onSurfaceInverse": "#FFFFFF",
+      "brand": "#047857",
+      "brandPrimary": "#047857",
+      "onBrandPrimary": "#FFFFFF",
+      "brandSecondary": "#D1FAE5",
+      "onBrandSecondary": "#065F46",
+      "brandTertiary": "#A7F3D0",
+      "onBrandTertiary": "#065F46",
+      "success": "#10B981",
+      "onSuccess": "#FFFFFF",
+      "warning": "#F59E0B",
+      "onWarning": "#FFFFFF",
+      "error": "#EF4444",
+      "onError": "#FFFFFF",
+      "border": "#E5E7EB",
+      "borderStrong": "#D1D5DB",
+      "divider": "#F3F4F6"
+    },
+    "dark": {
+      "surface": "#0B0E14",
+      "onSurface": "#F9FAFB",
+      "surfaceSecondary": "#151A22",
+      "onSurfaceSecondary": "#D1D5DB",
+      "surfaceTertiary": "#1F2633",
+      "onSurfaceTertiary": "#9CA3AF",
+      "surfaceInverse": "#FFFFFF",
+      "onSurfaceInverse": "#111827",
+      "brand": "#10B981",
+      "brandPrimary": "#10B981",
+      "onBrandPrimary": "#064E3B",
+      "brandSecondary": "#064E3B",
+      "onBrandSecondary": "#D1FAE5",
+      "brandTertiary": "#065F46",
+      "onBrandTertiary": "#A7F3D0",
+      "success": "#10B981",
+      "onSuccess": "#064E3B",
+      "warning": "#FBBF24",
+      "onWarning": "#78350F",
+      "error": "#F87171",
+      "onError": "#7F1D1D",
+      "border": "#1F2633",
+      "borderStrong": "#374151",
+      "divider": "#151A22"
+    }
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Plus Jakarta Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous vertical rhythm. Always use minimum 'md' (16px) margin around cards, never flush to edges unless full-bleed photo. Maintain clear separation between KPI metrics and list sections.",
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "2xl": 48,
+    "3xl": 64
+  },
+  "radius_tokens": {
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "pill": 999
+  },
+  "shadow_tier": 1,
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use over the bottom tab bar when content scrolls behind",
+      "Use for sticky headers",
+      "Use in modal scrim entry/exit",
+      "Float FABs using expo-blur over brandTertiary tint"
+    ],
+    "dont's": [
+      "Never apply to standard list items, form inputs, or standard cards in a feed",
+      "Do not stack blur surfaces more than twice per screen"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-blur",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Dashboard",
+      "purpose": "A high-level command center showing the financial health of the Qard Hasan fund at a glance.",
+      "states": {
+        "loading": "Skeleton UI matching the card structures.",
+        "empty": "Onboarding illustration prompting to add the first investor fund or customer.",
+        "error": "Failed to load dashboard data. Retry button."
+      },
+      "layout": "Top section: A large hero card showing 'Total Fund' and 'Cash Available' with a rich abstract emerald green background image and a gradient scrim. Below it, a 2-column grid of secondary KPIs (Outstanding, Collected Today). Bottom section: A list of 'Action Needed' (overdue loans, pending reminders) or Recent Activity feed. Floating Action Button (FAB) for quick add (Loan/Payment/Customer)."
+    },
+    {
+      "name": "Customers",
+      "purpose": "Directory of all borrowers with a quick summary of their active status.",
+      "states": {
+        "loading": "List skeleton with avatar placeholders.",
+        "empty": "Icon + 'No customers yet' + Primary CTA to add customer.",
+        "error": "Failed to load customers. Retry button."
+      },
+      "layout": "Sticky search bar at the top (with glassmorphism). List of customers displaying photo, name, phone, and a subtle status badge (Active Loan, Clear). Tapping leads to a detailed Customer Profile showing their loan history and statement report."
+    },
+    {
+      "name": "Loans",
+      "purpose": "Manage all active, closed, and overdue Qard Hasan agreements.",
+      "states": {
+        "loading": "List skeleton.",
+        "empty": "Illustration + 'No active loans' + CTA.",
+        "error": "Error fetching loans."
+      },
+      "layout": "Segmented control at the top (Active, Overdue, Closed). Card-based list for loans detailing principal, amount paid, progress bar (visualizing % paid), and next due date. Detail view includes the generated PDF agreement view and WhatsApp reminder trigger."
+    },
+    {
+      "name": "Payments",
+      "purpose": "Record and track incoming repayments.",
+      "states": {
+        "loading": "Spinner.",
+        "empty": "No payments recorded today.",
+        "error": "Error loading payments."
+      },
+      "layout": "A form-heavy flow for recording payment (Select Customer -> Select Loan -> Amount -> Date). A history tab showing a timeline of recent collections with downloadable PDF receipt links."
+    },
+    {
+      "name": "Investors",
+      "purpose": "Manage capital providers for the fund.",
+      "states": {
+        "loading": "List skeleton.",
+        "empty": "No investors. Add capital provider.",
+        "error": "Error loading investors."
+      },
+      "layout": "List of investors showing their total capital contribution and percentage of total fund. Detail screen showing their specific ledger."
+    },
+    {
+      "name": "Templates",
+      "purpose": "Manage WhatsApp message templates in multiple languages.",
+      "states": {
+        "loading": "Spinner.",
+        "empty": "No templates. Create one.",
+        "error": "Error loading templates."
+      },
+      "layout": "Cards displaying message previews (Assalamu Alaikum... etc). Edit view allows inserting variables like {CustomerName}, {AmountDue}."
+    },
+    {
+      "name": "Reports",
+      "purpose": "Generate and view financial summaries.",
+      "states": {
+        "loading": "Skeleton.",
+        "empty": "No data to report.",
+        "error": "Error generating report."
+      },
+      "layout": "Grid of report types (Customer Statement, Outstanding, Monthly Collection). Tapping one opens a filter bottom sheet (Date Range, Customer), then displays a structured data table or PDF view."
+    },
+    {
+      "name": "Settings",
+      "purpose": "App configurations including organization branding and database backup.",
+      "states": {
+        "loading": "Spinner.",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Classic iOS-style grouped list. Sections for Organization Profile, Language preference, Theme, and SQLite Backup/Restore."
+    }
+  ],
+  "images": {
+    "hero_card_bg": {
+      "url": "https://images.unsplash.com/photo-1578059456805-cd4809a05d70?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGVtZXJhbGQlMjBncmVlbiUyMG1vZGVybiUyMHRleHR1cmV8ZW58MHx8fHwxNzgyNDQ1OTM4fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Abstract emerald green texture for hero cards"
+    },
+    "customer_avatar_1": {
+      "url": "https://images.pexels.com/photos/12311553/pexels-photo-12311553.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Customer portrait"
+    },
+    "customer_avatar_2": {
+      "url": "https://images.pexels.com/photos/36215318/pexels-photo-36215318.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Customer portrait"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette. Do NOT use ANY blue, navy, indigo, or purple hues. Stick to the Emerald/Green brand scale and grayscale surfaces.",
+    "Use 'Plus Jakarta Sans' for all typography. Limit font weights to 400 and 500. Use text size for hierarchy, not ultra-bold weights.",
+    "Ensure every screen respects the safe areas. Use 'expo-blur' for the bottom tab bar and sticky headers. No half-width cards left hanging.",
+    "For the Dashboard hero card displaying 'Total Fund', use the 'hero_card_bg' image via 'expo-image', layer an 'expo-linear-gradient' top-to-bottom over it (from transparent to at least 70% surfaceInverse at the bottom), and place the white text at the bottom. This ensures readability.",
+    "Provide empty, error, and loading (skeleton) states for all lists (Customers, Loans, Investors, Payments).",
+    "Use Phosphor icons consistently across the app. Keep them either all outlined or all filled per screen (except the bottom tab bar which uses outlined inactive, filled active).",
+    "The primary action button (e.g. 'Add Loan', 'Record Payment') should be pinned at the bottom above the home indicator when a form/list is scrollable."
+  ],
+  "haptics": {
+    "button_press": "light",
+    "tab_switch": "light",
+    "form_submit_success": "success",
+    "error_state": "error",
+    "refresh_list": "medium"
+  }
+}
