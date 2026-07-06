@@ -14,7 +14,8 @@
         "NSCameraUsageDescription": "Capture customer photos for profile.",
         "NSPhotoLibraryUsageDescription": "Attach customer photos from your gallery.",
         "NSPhotoLibraryAddUsageDescription": "Save receipts to your gallery."
-      }
+      },
+      "bundleIdentifier": "com.emergent.offlineloans.tpga3o"
     },
     "android": {
       "adaptiveIcon": {
@@ -29,7 +30,8 @@
         "SCHEDULE_EXACT_ALARM",
         "POST_NOTIFICATIONS",
         "VIBRATE"
-      ]
+      ],
+      "package": "com.emergent.offlineloans.tpga3o"
     },
     "web": {
       "bundler": "metro",
